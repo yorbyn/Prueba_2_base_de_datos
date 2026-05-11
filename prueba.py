@@ -42,4 +42,16 @@ def Busqueda_Con_Regex(db = database):
     return list(db["invitados"].find({"correo" : {"$regex" : "@contratista\\.cl", "$options" : "i"}},
                                 {"_id" : 0}))
 
-print(Busqueda_Con_Regex())
+#print(Busqueda_Con_Regex())
+
+def Busqueda_Subdocumento(db = database):
+    return list(db["eventos"].aggregate([{
+                "$project": {
+                    "_id": 0,
+                    "invitados": {
+                        "$filter": {
+                            "input": "$invitados",
+                            "as": "invitado",
+                            "cond": { "$eq": ["$$invitado.estado", "pendiente"] }}}}}]))
+
+print(Busqueda_Subdocumento())
