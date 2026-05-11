@@ -35,4 +35,11 @@ def Busqueda_Simple(db):
         "_id": 0
     }))
 
-print(Busqueda_Simple(database))
+#print(Busqueda_Simple(database))
+
+
+def Busqueda_Con_Regex(db = database):
+    return list(db["invitados"].find({"correo" : {"$regex" : "@contratista\\.cl", "$options" : "i"}},
+                                {"_id" : 0}))
+
+print(Busqueda_Con_Regex())
