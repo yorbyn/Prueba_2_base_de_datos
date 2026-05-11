@@ -23,3 +23,16 @@ def Ingresar_Desde_JSON(ruta):
 
 #Ingresar_Desde_JSON("eventos.json")
 #Ingresar_Desde_JSON("invitados.json")
+
+
+def Busqueda_Simple(db):
+    return list(db.eventos.find({"categoria" : "charla"}, {
+        "codigo": 1,
+        "nombre": 1,
+        "fecha": 1,
+        "lugar": 1,
+        "categoria": 1,
+        "_id": 0
+    }))
+
+print(Busqueda_Simple(database))
