@@ -54,4 +54,25 @@ def Busqueda_Subdocumento(db = database):
                             "as": "invitado",
                             "cond": { "$eq": ["$$invitado.estado", "pendiente"] }}}}}]))
 
-print(Busqueda_Subdocumento())
+#print(Busqueda_Subdocumento())
+
+
+def busqueda_lookup(db = database):
+    return list(db["eventos"].aggregate([{"$unwind": "$invitados"},
+                                         {"$match" : {"invitados.estado" : "rechazado"}},
+                                    {"$lookup" : {
+                                        "from" : "invitados",
+                                        "localField" : "invitados.rut",
+                                        "foreignField" : "rut",
+                                        "as" : "personas_rechazadas"
+                                    }},
+                                    {"$unwind": "$personas_rechazadas"},
+                                    {"$project" : {
+                                        "_id" : 0,
+                                        "nombre_invitado" : "$personas_rechazadas.nombre",
+                                        "evento" : "$nombre",
+                                        "estado" : "$invitados.estado"
+                                    }}
+                                    ]))
+
+print(busqueda_lookup())
